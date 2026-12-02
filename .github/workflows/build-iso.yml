@@ -9,25 +9,21 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container:
-      image: debian:bookworm
     timeout-minutes: 180
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Debian Live build tools
+      - name: Install live-build tools
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends \
-            live-build debootstrap xorriso squashfs-tools \
-            debian-archive-keyring ca-certificates
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools
           lb --version
 
       - name: Configure Debian Live
         run: |
-          lb clean --purge || true
-          lb config \
+          sudo lb clean --purge || true
+          sudo lb config \
             --distribution bookworm \
             --architectures amd64 \
             --binary-images iso-hybrid \
@@ -39,7 +35,7 @@ jobs:
             --bootappend-live "boot=live components username=nova hostname=nova-os locales=ar_IQ.UTF-8,en_US.UTF-8 keyboard-layouts=us"
 
       - name: Build ISO
-        run: lb build
+        run: sudo lb build
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
