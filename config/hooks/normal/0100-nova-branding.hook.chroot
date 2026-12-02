@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+echo "NOVA OS" > /etc/hostname
+if ! grep -q '^en_US.UTF-8 UTF-8' /etc/locale.gen; then
+  echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen
+fi
+if ! grep -q '^ar_IQ.UTF-8 UTF-8' /etc/locale.gen; then
+  echo 'ar_IQ.UTF-8 UTF-8' >> /etc/locale.gen
+fi
+locale-gen || true
